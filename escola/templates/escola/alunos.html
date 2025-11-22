@@ -1,0 +1,116 @@
+{% extends 'escola/base.html' %}
+
+{% block title %}Lista de Alunos - Sistema Educacional{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h1 style="margin: 0;">👨‍🎓 Lista de Alunos</h1>
+    <a href="/admin/escola/aluno/add/" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        ➕ Adicionar Aluno
+    </a>
+</div>
+
+{% if alunos %}
+<div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <p style="margin: 0; color: #666; font-size: 16px;">
+        📊 Total de alunos cadastrados: <strong style="color: #667eea;">{{ alunos.count }}</strong>
+    </p>
+</div>
+
+<div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <th style="padding: 15px; text-align: left; font-size: 16px;">Nome Completo</th>
+                <th style="padding: 15px; text-align: left; font-size: 16px;">Email</th>
+                <th style="padding: 15px; text-align: center; font-size: 16px;">Cursos</th>
+                <th style="padding: 15px; text-align: center; font-size: 16px;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr style="border-bottom: 1px solid #e0e0e0; transition: background-color 0.2s;">
+                <td style="padding: 15px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+                            {{ aluno.nome|first }}{{ aluno.sobrenome|first }}
+                        </div>
+                        <strong style="font-size: 16px; color: #333;">{{ aluno.nome }} {{ aluno.sobrenome }}</strong>
+                    </div>
+                </td>
+                <td style="padding: 15px; color: #666;">
+                    <a href="mailto:{{ aluno.email }}" style="color: #667eea; text-decoration: none;">
+                        📧 {{ aluno.email }}
+                    </a>
+                </td>
+                <td style="padding: 15px; text-align: center;">
+                    {% if aluno.cursos.all %}
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;">
+                        {% for curso in aluno.cursos.all %}
+                        <span style="background-color: #e8eaf6; color: #5c6bc0; padding: 5px 12px; border-radius: 15px; font-size: 13px; white-space: nowrap;">
+                            🎓 {{ curso.titulo }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    <div style="margin-top: 5px; font-size: 12px; color: #999;">
+                        {{ aluno.cursos.count }} curso{{ aluno.cursos.count|pluralize }}
+                    </div>
+                    {% else %}
+                    <span style="background-color: #fff3cd; color: #856404; padding: 5px 12px; border-radius: 15px; font-size: 13px;">
+                        Sem cursos
+                    </span>
+                    {% endif %}
+                </td>
+                <td style="padding: 15px; text-align: center;">
+                    <div style="display: flex; gap: 5px; justify-content: center;">
+                        <a href="/admin/escola/aluno/{{ aluno.id }}/change/" style="background-color: #4CAF50; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px;">
+                            ✏️ Editar
+                        </a>
+                        <a href="/admin/escola/aluno/{{ aluno.id }}/delete/" style="background-color: #f44336; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px;">
+                            🗑️ Excluir
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 10px; border-left: 4px solid #2196F3;">
+    <h3 style="margin-top: 0; color: #1565c0;">💡 Dica:</h3>
+    <p style="color: #0d47a1; margin: 0;">
+        Para matricular alunos em cursos, clique em "Editar" e selecione os cursos desejados na seção "Cursos".
+    </p>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="/" style="color: #666; text-decoration: none; font-size: 16px;">
+        ← Voltar para Home
+    </a>
+</div>
+
+{% else %}
+<div style="text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 10px;">
+    <div style="font-size: 80px; margin-bottom: 20px;">👨‍🎓</div>
+    <h2 style="color: #333; margin-bottom: 15px;">Nenhum aluno cadastrado</h2>
+    <p style="color: #666; font-size: 18px; margin-bottom: 30px;">
+        Comece adicionando alunos ao sistema para gerenciar suas matrículas.
+    </p>
+    <a href="/admin/escola/aluno/add/" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 18px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        ➕ Cadastrar Primeiro Aluno
+    </a>
+    <div style="margin-top: 30px;">
+        <a href="/" style="color: #666; text-decoration: none; font-size: 16px;">
+            ← Voltar para Home
+        </a>
+    </div>
+</div>
+{% endif %}
+
+<style>
+    table tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+</style>
+{% endblock %}
